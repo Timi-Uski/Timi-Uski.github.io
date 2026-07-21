@@ -1,0 +1,64 @@
+---
+import "../styles/global.css";
+
+export interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width" />
+  <title>{title} — Timi Uski</title>
+</head>
+
+<body>
+
+<div class="sheet">
+  <span class="sheet-mark-bl"></span>
+  <span class="sheet-mark-br"></span>
+
+  <header>
+    <h1>
+      <a href="/">Timi Uski</a>
+    </h1>
+
+    <nav>
+      <a href="/">Home</a>
+      <a href="/projects">Projects</a>
+      <a href="/skills">Skills</a>
+      <a href="/experience">Experience</a>
+      <a href="/contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <slot />
+  </main>
+
+  <footer class="title-block">
+    <div>
+      <span class="tb-label">Name</span>
+      Timi Uski
+    </div>
+    <div>
+      <span class="tb-label">Location</span>
+      Tampere, Finland
+    </div>
+    <div>
+      <span class="tb-label">Field</span>
+      Mechanical Engineering
+    </div>
+    <div>
+      <span class="tb-label">Contact</span>
+      <a href="/contact">Details &rarr;</a>
+    </div>
+  </footer>
+</div>
+
+</body>
+</html>

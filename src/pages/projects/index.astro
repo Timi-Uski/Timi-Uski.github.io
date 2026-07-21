@@ -1,0 +1,51 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import ProjectCard from "../../components/ProjectCard.astro";
+
+import { getCollection } from "astro:content";
+
+const projects = await getCollection("projects");
+---
+
+<Layout title="Projects">
+
+<h1>Projects</h1>
+
+<p>A selection of engineering, software, and robotics projects.</p>
+
+<div class="project-grid">
+{
+  projects.map(project => (
+    <ProjectCard project={project} />
+  ))
+}
+</div>
+
+<div class="dim-divider">Personal Projects</div>
+<ul>
+  <li>Built a smart mirror from a recycled laptop to display real-time electricity spot prices.</li>
+  <li>Repurposed the same laptop into a temperature-controlled beverage cabinet.</li>
+  <li>Configured an OpenWrt VPN gateway for securely connecting IoT devices on a local network.</li>
+  <li>Developed a C++-based LEGO robot.</li>
+  <li>Conducted network penetration testing in laboratory and personal learning environments.</li>
+  <li>Explored operating system vulnerabilities and security concepts in controlled environments.</li>
+  <li>Designed and manufactured components using 3D printing.</li>
+  <li>Performed automotive system software updates.</li>
+  <li>Reprogrammed NAND flash memory chips.</li>
+  <li>Hosted and maintained game servers for friends.</li>
+  <li>Developed a simulation of a two-wheeled drone.</li>
+</ul>
+
+<div class="dim-divider">Academic Projects</div>
+<ul>
+  <li>Developed a fire suppression control system using Arduino at the register level, covering timer-based programming, low-level I/O, pointers, interrupt service routines (ISRs), and microcontroller hardware interface design.</li>
+  <li>Designed and implemented real-time control systems in a PLC environment.</li>
+  <li>Implemented redundancy (system duplication / fault tolerance) concepts.</li>
+  <li>Developed computer vision applications for object detection and measurement.</li>
+  <li>Integrated LiDAR into PLC-based automation systems.</li>
+  <li>Designed and implemented a pneumatic real-time automation system.</li>
+  <li>Studied and implemented computer networking fundamentals.</li>
+  <li>Completed C++ programming projects ranging from fundamentals to reservation systems and mathematical applications, with parts of the workflow automated using Python.</li>
+</ul>
+
+</Layout>
